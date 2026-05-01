@@ -1,0 +1,278 @@
+:root {
+    --bg-color: #0A0B10;
+    --text-primary: #FFFFFF;
+    --text-secondary: #9BA1B0;
+    --accent-blue: #00F0FF;
+    --accent-purple: #7B2CBF;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Background Effects */
+.bg-glow {
+    position: fixed;
+    top: -20vh;
+    left: -10vw;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(10, 11, 16, 0) 70%);
+    z-index: -1;
+}
+.bg-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(80px);
+    z-index: -2;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: 'Outfit', sans-serif;
+}
+.text-gradient {
+    background: linear-gradient(90deg, #00F0FF, #7B2CBF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navigation */
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(10, 11, 16, 0.5);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+.btn-outline {
+    padding: 10px 24px;
+    border: 1px solid var(--accent-blue);
+    border-radius: 50px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-outline:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+}
+.hero-content {
+    max-width: 800px;
+}
+.pill-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--accent-blue);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.hero-title {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-inline: auto;
+}
+.btn-primary {
+    display: inline-block;
+    padding: 18px 40px;
+    background: linear-gradient(90deg, #00F0FF, #0080FF);
+    border-radius: 50px;
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 45px rgba(0, 240, 255, 0.6);
+}
+.pricing-subtext {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Demo Section */
+.demo-section {
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+.demo-glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    text-align: center;
+    max-width: 700px;
+    backdrop-filter: blur(20px);
+}
+.demo-glass-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.demo-glass-card p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.phone-number-box {
+    position: relative;
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+.number-text {
+    font-size: 3rem;
+    font-family: 'Inter', monospace;
+    color: var(--accent-blue);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+}
+.pulse-ring {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4);
+    animation: pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse {
+    to { box-shadow: 0 0 0 30px rgba(0, 240, 255, 0); }
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.glass-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+.glass-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+.glass-card p {
+    color: var(--text-secondary);
+}
+
+/* Calendar Section */
+.calendar-section {
+    padding: 4rem 5%;
+    display: flex;
+    justify-content: center;
+}
+.calendar-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+.calendar-wrapper h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.calendar-wrapper p {
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--glass-border);
+    margin-top: 4rem;
+}
+
+/* Animations */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 3rem; }
+    .number-text { font-size: 2rem; }
+}
